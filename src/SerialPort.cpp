@@ -1,5 +1,4 @@
 #include "SerialPort.hpp"
-#include <iostream>
 #include <fcntl.h>
 #include <unistd.h>
 
@@ -28,10 +27,7 @@ bool SerialPort::openPort()
     this->fd = open((this->device).c_str(), O_RDWR | O_NOCTTY);
 
     if (this->fd == -1)
-    {
-        perror("Error opening serial port");
         return false;
-    }
 
     fcntl(this->fd, F_SETFL, 0);
     return true;
